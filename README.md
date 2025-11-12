@@ -232,7 +232,6 @@ This typically provides better performance than single models.
 
 ## Citation
 
-If using SwinUNETR, please cite:
 ```
 @article{tang2022self,
   title={Self-supervised pre-training of swin transformers for 3d medical image analysis},
