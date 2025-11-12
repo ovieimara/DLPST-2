@@ -1,0 +1,51 @@
+version: '3.8'
+
+# NOTE: If you cannot use docker-compose, see DOCKER_NO_COMPOSE.md for alternative commands
+
+services:
+  swin-unetr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swin-unetr-segmentation:latest
+    container_name: swin-unetr
+    
+    # GPU support
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # Mount data volumes (paths adjusted for /app working directory)
+    volumes:
+      # Mount your training data
+      - ./data/basePart:/app/data/basePart:ro
+      # Mount your test data
+      - ./data/extendedPart_copy:/app/data/extendedPart_copy:ro
+      # Mount pretrained models (optional)
+      - ./pretrained_models:/app/pretrained_models:ro
+      # Mount output directory (persist results)
+      - ./outputs:/app/data/swin_unetr_finetune_output
+      # Mount config for easy editing
+      - ./configs/config.yaml:/app/configs/config.yaml
+    
+    # Environment variables
+    environment:
+      - CUDA_VISIBLE_DEVICES=0  # Adjust based on your GPU setup
+      - WANDB_API_KEY=${WANDB_API_KEY:-}  # Set via .env file or environment
+    
+    # Keep container running
+    stdin_open: true
+    tty: true
+    
+    # Shared memory size (important for DataLoader)
+    shm_size: '8gb'
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Working directory
+    working_dir: /app

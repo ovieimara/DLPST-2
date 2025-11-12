@@ -1,0 +1,48 @@
+# --- CONTROL SETTINGS ---
+program: train.py
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - --fold
+  - 0
+  - --config
+  - configs/config.yaml
+
+method: random
+metric:
+  name: best_val_mean_dice
+  goal: maximize
+
+# --- PARAMETERS TO SWEEP ---
+parameters:
+  # 1. Learning Rate
+  training:
+    parameters:
+      learning_rate:
+        values: [1.0e-5, 5.0e-5, 1.0e-4] 
+
+  # 2. Loss Weights
+  loss:
+    parameters:
+      dice_weight:
+        values: [0.3, 0.5, 0.7]
+
+  # 3. Augmentation Strength
+  augmentation:
+    parameters:
+      rotation_prob:
+        values: [0.3, 0.5]
+      rotation_range:
+        values: [[-0.1, 0.1], [-0.2, 0.2]]
+
+# ```
+
+# ### Action Steps
+
+# 1.  **Update `sweep.yaml`:** Replace the content of your current `sweep.yaml` with the minimal, corrected version above.
+# 2.  **Ensure `config.yaml` is Correct:** Double-check that your main **`configs/config.yaml`** still correctly contains the line `wandb_project: "SwinUNETR-CTVT-FineTuning"`.
+# 3.  **Re-initialize the Sweep:** You need to register the corrected file with W&B to get a new, clean Sweep ID:
+#     ```bash
+#     wandb sweep sweep.yaml
+    
