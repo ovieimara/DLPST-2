@@ -248,4 +248,4 @@ If using SwinUNETR, please cite:
 
 ## Contact
 
-[Your Contact Information]
+imaraovie@gmail.com
