@@ -147,9 +147,7 @@ def train_one_epoch(
     return epoch_loss
 
 
-from monai.data import decollate_batch # Ensure this is imported
-
-from monai.data import decollate_batch # Ensure this is imported
+from monai.data import decollate_batch
 
 def validate(
     model: torch.nn.Module,
